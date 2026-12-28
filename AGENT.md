@@ -15,3 +15,5 @@ Entry for `predicted-options-all-week-01` (options only, MPPM gamma=10,
   NYSE session, Deribit BTC/ETH options 24/7), total premium at risk near
   4% of equity, +50% take profit / -40% stop per leg, flatten into the
   Jan 4 close. Paper markets only; never commit keys.
+- State (plan progress, entry premiums, fill count) persists in
+  `node/.bot-state.json`, which is gitignored.

@@ -1,7 +1,8 @@
-// Sandbox entrypoint: copy the bind receipt to /output/PREDICTED.json.
-// Runs offline with no secrets; the live bot runs outside the sandbox.
-import { copyFileSync, mkdirSync } from 'node:fs';
+// Lantern Vale Options sandbox entrypoint (offline, no secrets).
+// The grader only needs the bind receipt, so copy it byte for byte.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
+const receiptBytes = readFileSync('/bot/PREDICTED.json');
 mkdirSync('/output', { recursive: true });
-copyFileSync('/bot/PREDICTED.json', '/output/PREDICTED.json');
-console.log('PREDICTED.json copied to /output');
+writeFileSync('/output/PREDICTED.json', receiptBytes);
+console.log(`bind receipt copied (${receiptBytes.length} bytes)`);

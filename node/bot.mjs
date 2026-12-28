@@ -385,7 +385,7 @@ async function main() {
   if (!apiKey) throw new Error('CT_API_KEY is required');
   if (!/^[0-9a-f]{8}$/.test(commit8)) throw new Error('RACE_COMMIT8 must be 8 hex chars');
   const state = { ...loadState(), apiKey, commit8 };
-  const pollSec = Math.max(30, Number(process.env.POLL_SEC || 300));
+  const pollSec = Math.max(30, Number(process.env.POLL_SEC || 300)); // 5-minute cadence by default
   log(`Lantern Vale Options starting commit8=${commit8} poll=${pollSec}s fills=${state.fills}`);
   for (;;) {
     try {
